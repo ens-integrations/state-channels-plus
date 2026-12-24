@@ -44,7 +44,8 @@ describe("chain signer serialization", () => {
                         address: recipient.address,
                         storageKeys: [storageKey]
                     }
-                ]
+                ],
+                blobWrapperVersion: 1
             },
             sender.provider
         );
@@ -56,6 +57,7 @@ describe("chain signer serialization", () => {
         expect(decoded.nonce).to.equal(7);
         expect(decoded.value).to.equal(9n);
         expect(decoded.maxFeePerGas).to.equal(3n);
+        expect(decoded.blobWrapperVersion).to.equal(1);
         expect(serialized.accessList?.[0].storageKeys[0]).to.equal(storageKey);
     });
 
@@ -103,6 +105,21 @@ describe("chain signer serialization", () => {
         expect(serializationError).to.be.instanceOf(Error);
         expect((serializationError as Error).message).to.include(
             "custom transaction data cannot cross the runtime port"
+        );
+
+        let authorizationError: unknown;
+        try {
+            await serializeTransactionRequest(
+                { to: recipient.address, authorizationList: [] },
+                sender.provider
+            );
+        } catch (error) {
+            authorizationError = error;
+        }
+
+        expect(authorizationError).to.be.instanceOf(Error);
+        expect((authorizationError as Error).message).to.include(
+            "EIP-7702 authorizations cannot cross the runtime port"
         );
     });
 });

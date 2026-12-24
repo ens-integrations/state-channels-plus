@@ -13,9 +13,9 @@ behavior of the reconstructed objects. The cases prove: a normalized request rou
 provider-backed response is reconstructed as a native ethers response (hash, nonce, value,
 signature identical, `wait()` and `confirmations()` functional); a reconstructed response
 supports explicit `replaceableTransaction` detection, surfacing `TRANSACTION_REPLACED` with the
-replacement hash; and a request carrying `customData` — which cannot cross the runtime port — is
-rejected with the documented error. The port transport itself and signing policy are out of
-scope; only the serialization boundary is pinned here.
+replacement hash; and a request carrying `customData` or an EIP-7702 authorization list — which
+cannot cross the runtime port — is rejected with the documented error. The port transport itself
+and signing policy are out of scope; only the serialization boundary is pinned here.
 
 ## Tests
 
