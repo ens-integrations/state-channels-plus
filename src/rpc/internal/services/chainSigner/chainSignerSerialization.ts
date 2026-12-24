@@ -42,6 +42,7 @@ export interface SerializedTransactionRequest {
     enableCcipRead?: boolean;
     blobVersionedHashes?: string[];
     blobs?: Array<string | SerializedBlob>;
+    blobWrapperVersion?: number;
 }
 
 export interface SerializedTransactionResponse {
@@ -133,6 +134,9 @@ export async function serializeTransactionRequest(
         );
     }
     if (tx.blobs != null) serialized.blobs = tx.blobs.map(serializeBlob);
+    if (tx.blobWrapperVersion != null) {
+        serialized.blobWrapperVersion = tx.blobWrapperVersion;
+    }
     return serialized;
 }
 
@@ -158,6 +162,9 @@ export function deserializeTransactionRequest(
         tx.blobVersionedHashes = serialized.blobVersionedHashes.slice();
     }
     if (serialized.blobs != null) tx.blobs = serialized.blobs.slice();
+    if (serialized.blobWrapperVersion != null) {
+        tx.blobWrapperVersion = serialized.blobWrapperVersion;
+    }
     return tx;
 }
 
