@@ -101,6 +101,12 @@ export async function serializeTransactionRequest(
         "UNSUPPORTED_OPERATION",
         { operation: "serializeTransactionRequest" }
     );
+    assert(
+        tx.authorizationList == null,
+        "EIP-7702 authorizations cannot cross the runtime port",
+        "UNSUPPORTED_OPERATION",
+        { operation: "serializeTransactionRequest" }
+    );
 
     const serialized: SerializedTransactionRequest = {};
     if (tx.type != null) serialized.type = getNumber(tx.type, "tx.type");
@@ -220,7 +226,9 @@ export function deserializeTransactionResponse(
         chainId: getBigInt(serialized.chainId),
         signature: Signature.from(serialized.serializedSignature),
         accessList: serialized.accessList,
-        blobVersionedHashes: serialized.blobVersionedHashes
+        blobVersionedHashes: serialized.blobVersionedHashes,
+        // serializeTransactionRequest rejects authorization lists
+        authorizationList: null
     };
     return new TransactionResponse(params, provider);
 }

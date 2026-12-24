@@ -104,5 +104,20 @@ describe("chain signer serialization", () => {
         expect((serializationError as Error).message).to.include(
             "custom transaction data cannot cross the runtime port"
         );
+
+        let authorizationError: unknown;
+        try {
+            await serializeTransactionRequest(
+                { to: recipient.address, authorizationList: [] },
+                sender.provider
+            );
+        } catch (error) {
+            authorizationError = error;
+        }
+
+        expect(authorizationError).to.be.instanceOf(Error);
+        expect((authorizationError as Error).message).to.include(
+            "EIP-7702 authorizations cannot cross the runtime port"
+        );
     });
 });
