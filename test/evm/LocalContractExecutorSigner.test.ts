@@ -40,4 +40,27 @@ describe("LocalContractExecutorSigner", function () {
             await executor.dispose();
         }
     });
+
+    it("passes EIP-7702 authorization calls to its wrapped signer", async function () {
+        const executor = new ContractExecutor(await EVM.create());
+        try {
+            const wallet = ethers.Wallet.createRandom();
+            const signer = new LocalContractExecutorSigner(wallet, executor);
+            const request = {
+                address: ethers.Wallet.createRandom().address,
+                chainId: 31_337n,
+                nonce: 3n
+            };
+
+            expect(await signer.populateAuthorization(request)).to.deep.equal(
+                request
+            );
+            const authorization = await signer.authorize(request);
+            expect(
+                ethers.verifyAuthorization(request, authorization.signature)
+            ).to.equal(wallet.address);
+        } finally {
+            await executor.dispose();
+        }
+    });
 });

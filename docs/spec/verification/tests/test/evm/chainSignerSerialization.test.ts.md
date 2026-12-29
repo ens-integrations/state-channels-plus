@@ -13,9 +13,10 @@ behavior of the reconstructed objects. The cases prove: a normalized request rou
 provider-backed response is reconstructed as a native ethers response (hash, nonce, value,
 signature identical, `wait()` and `confirmations()` functional); a reconstructed response
 supports explicit `replaceableTransaction` detection, surfacing `TRANSACTION_REPLACED` with the
-replacement hash; and a request carrying `customData` or an EIP-7702 authorization list — which
-cannot cross the runtime port — is rejected with the documented error. The port transport itself
-and signing policy are out of scope; only the serialization boundary is pinned here.
+replacement hash; a request keeps its blob wrapper version; and a request carrying `customData`
+or an EIP-7702 authorization list — which cannot cross the runtime port — is rejected with the
+documented error. The port transport itself and signing policy are out of scope; only the
+serialization boundary is pinned here.
 
 ## Tests
 
@@ -25,5 +26,7 @@ and signing policy are out of scope; only the serialization boundary is pinned h
 - `reconstructs a native provider-backed transaction response`: none
 - `allows explicit client-side replacement detection`: none
 - `rejects fields that cannot cross the runtime port`: REQ-RUNTIME-1-RSM6MZ.T1.P9
+- `round-trips the blob wrapper version`: none
+- `rejects an EIP-7702 authorization list`: none
 - `adds gas headroom to estimates and limitless sends through an inline SDK`: REQ-SDK-ARCH-5-AAM7YK.T1.P4
 - `adds gas headroom to estimates and limitless sends through an SDK worker`: REQ-SDK-ARCH-5-AAM7YK.T1.P5
