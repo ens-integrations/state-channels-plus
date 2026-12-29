@@ -53,3 +53,12 @@ Targeted connect cancel before matching starts
 - Oracle: The cancel returns true; the connect returns false and no matching session or targeted topic exists
 
 - [x] `UNIT-TEST-LOCAL-P2P-SIGNER-3-3XWPRV.P1` — a cancel during the opened-status read is kept, and the connect ends false without starting matching
+
+## UNIT-TEST-LOCAL-P2P-SIGNER-4-4T8NR7
+
+EIP-7702 calls reach the wrapped signer
+
+- Setup: A local signer around a random wallet and the P2P manager of an inline SDK runtime, called with a complete authorization request (address, chain ID, nonce)
+- Oracle: `populateAuthorization` returns the request unchanged; the signature from `authorize` recovers to the wallet's address
+
+- [x] `UNIT-TEST-LOCAL-P2P-SIGNER-4-4T8NR7.P1` — both calls answer from the wrapped wallet

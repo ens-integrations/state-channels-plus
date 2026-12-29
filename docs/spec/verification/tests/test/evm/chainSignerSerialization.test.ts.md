@@ -26,7 +26,7 @@ serialization boundary is pinned here.
 - `reconstructs a native provider-backed transaction response`: none
 - `allows explicit client-side replacement detection`: none
 - `rejects fields that cannot cross the runtime port`: REQ-RUNTIME-1-RSM6MZ.T1.P9
-- `round-trips the blob wrapper version`: none
-- `rejects an EIP-7702 authorization list`: none
+- `round-trips the blob wrapper version`: UNIT-TEST-CHAIN-SIGNER-SERIALIZATION-1-8J502N.P1
+- `rejects an EIP-7702 authorization list`: UNIT-TEST-CHAIN-SIGNER-SERIALIZATION-1-8J502N.P2
 - `adds gas headroom to estimates and limitless sends through an inline SDK`: REQ-SDK-ARCH-5-AAM7YK.T1.P4
 - `adds gas headroom to estimates and limitless sends through an SDK worker`: REQ-SDK-ARCH-5-AAM7YK.T1.P5
