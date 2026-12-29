@@ -51,6 +51,12 @@ class LocalContractExecutorSigner implements Signer {
         return this.signer.populateTransaction(tx);
     }
 
+    populateAuthorization(
+        authorization: ethers.AuthorizationRequest
+    ): Promise<ethers.AuthorizationRequest> {
+        return this.signer.populateAuthorization(authorization);
+    }
+
     estimateGas(tx: ethers.TransactionRequest): Promise<bigint> {
         return this.signer.estimateGas(tx);
     }
@@ -81,6 +87,12 @@ class LocalContractExecutorSigner implements Signer {
 
     signTransaction(tx: ethers.TransactionRequest): Promise<string> {
         return this.signer.signTransaction(tx);
+    }
+
+    authorize(
+        authorization: ethers.AuthorizationRequest
+    ): Promise<ethers.Authorization> {
+        return this.signer.authorize(authorization);
     }
 
     async sendTransaction(

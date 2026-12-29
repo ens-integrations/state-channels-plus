@@ -3,6 +3,8 @@ import type { RuntimeConnection } from "@/rpc/internal/AInternalRpcRoot";
 import { serializeSignerMessage } from "@/rpc/internal/services/chainSigner/chainSignerSerialization";
 import { serializeTransactionRequest } from "@/rpc/internal/services/chainSigner/chainSignerSerialization";
 import {
+    Authorization,
+    AuthorizationRequest,
     ethers,
     Signer,
     TransactionRequest,
@@ -55,6 +57,10 @@ class DeploymentBridgeSigner implements Signer {
         return Promise.reject(new Error(UNSUPPORTED));
     }
 
+    populateAuthorization(): Promise<AuthorizationRequest> {
+        return Promise.reject(new Error(UNSUPPORTED));
+    }
+
     estimateGas(): Promise<bigint> {
         return Promise.reject(new Error(UNSUPPORTED));
     }
@@ -71,6 +77,10 @@ class DeploymentBridgeSigner implements Signer {
     }
 
     signTransaction(): Promise<string> {
+        return Promise.reject(new Error(UNSUPPORTED));
+    }
+
+    authorize(): Promise<Authorization> {
         return Promise.reject(new Error(UNSUPPORTED));
     }
 

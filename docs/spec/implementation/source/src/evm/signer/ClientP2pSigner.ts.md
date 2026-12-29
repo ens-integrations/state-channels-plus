@@ -20,3 +20,12 @@ Connect option validation and forwarding
 
 - [x] `UNIT-TEST-CLIENT-P2P-SIGNER-1-HY9PZB.P1` — a non-boolean `shouldSpectateWhenFull` rejects with "shouldSpectateWhenFull must be a boolean"
 - [x] `UNIT-TEST-CLIENT-P2P-SIGNER-1-HY9PZB.P2` — `shouldSpectateWhenFull: true` with `shouldJoin` on an already open full channel reaches the runtime: `false`, `SYNCED`, and no abort
+
+## UNIT-TEST-CLIENT-P2P-SIGNER-2-51AZZA
+
+EIP-7702 calls are refused
+
+- Setup: The client signer of an inline SDK runtime, called with an authorization request for a random address
+- Oracle: `populateAuthorization` and `authorize` both reject with the unsupported-operation error of the client signer
+
+- [x] `UNIT-TEST-CLIENT-P2P-SIGNER-2-51AZZA.P1` — both calls reject with "not supported by the p2p runtime client signer"

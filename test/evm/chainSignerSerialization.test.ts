@@ -105,4 +105,30 @@ describe("chain signer serialization", () => {
             "custom transaction data cannot cross the runtime port"
         );
     });
+
+    it("round-trips the blob wrapper version", async () => {
+        const serialized = await serializeTransactionRequest(
+            { type: 3, blobWrapperVersion: 1 },
+            null
+        );
+
+        expect(
+            deserializeTransactionRequest(serialized).blobWrapperVersion
+        ).to.equal(1);
+    });
+
+    it("rejects an EIP-7702 authorization list", async () => {
+        // the check runs before the provider is read: no node needed
+        let serializationError: unknown;
+        try {
+            await serializeTransactionRequest({ authorizationList: [] }, null);
+        } catch (error) {
+            serializationError = error;
+        }
+
+        expect(serializationError).to.be.instanceOf(Error);
+        expect((serializationError as Error).message).to.include(
+            "EIP-7702 authorizations cannot cross the runtime port"
+        );
+    });
 });
